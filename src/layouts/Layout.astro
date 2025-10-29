@@ -1,0 +1,61 @@
+---
+interface Props {
+    title: string;
+}
+
+const { title } = Astro.props;
+---
+
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="description" content="A beautiful emotional journal powered by AI" />
+        <meta name="viewport" content="width=device-width" />
+        <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+        <meta name="generator" content={Astro.generator} />
+        <title>{title}</title>
+    </head>
+    <body>
+        <div class="min-h-screen">
+            <header class="backdrop-blur-sm bg-white/70 border-b border-white/50 shadow-sm sticky top-0 z-50">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
+                    <div class="flex items-center justify-between">
+                        <div class="flex items-center gap-3">
+                            <div class="w-10 h-10 bg-gradient-to-br from-purple-500 to-pink-500 rounded-full flex items-center justify-center shadow-lg">
+                                <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" />
+                                </svg>
+                            </div>
+                            <div>
+                                <h1 class="text-xl font-bold bg-gradient-to-r from-purple-600 to-pink-600 bg-clip-text text-transparent">
+                                    Emotional Journal
+                                </h1>
+                                <p class="text-xs text-gray-600">Your safe space for feelings</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-2 text-xs text-gray-600">
+                            <span class="px-3 py-1 bg-white/80 rounded-full border border-gray-200">
+                                Powered by AI
+                            </span>
+                        </div>
+                    </div>
+                </div>
+            </header>
+            <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+                <slot />
+            </main>
+            <footer class="mt-16 py-8 border-t border-white/50 backdrop-blur-sm bg-white/50">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center text-sm text-gray-600">
+                    <p>Built with 💜 using Netlify, Astro, and AI</p>
+                    <p class="mt-2 text-xs">Your emotions are private and secure</p>
+                </div>
+            </footer>
+        </div>
+    </body>
+</html>
+
+<style>
+    @import '../styles/globals.css';
+</style>
+
